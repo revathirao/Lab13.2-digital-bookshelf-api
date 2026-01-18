@@ -18,11 +18,8 @@ app.use(express.urlencoded());
 // Connect to database
 connectDB();
 
-// Middleware to parse URL-encoded request bodies (like form submissions)
-app.use(express.urlencoded());
-
 // Mount the movie routes under the "/api" path
-// Example: /api/search or /api/movies/:id
+// Example: /api/search or /api/books/:id
 app.use("/api/books", bookRoutes);
 
 // Start the server and listen on the specified PORT

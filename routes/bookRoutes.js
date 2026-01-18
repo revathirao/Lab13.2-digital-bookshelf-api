@@ -22,4 +22,3 @@ router.delete("/:id", bookController.deleteBook);
 
 // Export router
 module.exports = router;
-    

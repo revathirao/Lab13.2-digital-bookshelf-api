@@ -7,7 +7,7 @@ async function createBook(req, res) {
    try {
       // Create a new book using request body data
       const newBook = await Book.create(req.body);
-      console.log(req.body);
+      console.log(req.body); //for debugging pupose
 
       // Return the created book
       res.status(201).json(newBook);
@@ -20,7 +20,7 @@ async function createBook(req, res) {
    }
 }
 
-//READ all books
+//Get all books
 async function getAllBooks(req, res) {
    try {
       // Fetch all books from the database
@@ -36,7 +36,7 @@ async function getAllBooks(req, res) {
    }
 }
 
-// READ one book by ID
+// Get one book by ID
 async function getBookById(req, res) {
    const { id } = req.params;
 
@@ -48,7 +48,7 @@ async function getBookById(req, res) {
       // Fetch a book from the database
       const oneBook = await Book.findById(id);
 
-      // const oneBook = await Book.findOne({ _id: id });
+      // const oneBook = await Book.findOne({ _id: id });  for debugging
 
       // If book not found, return 404
       if (!oneBook) {
@@ -83,9 +83,9 @@ async function updateBook(req, res) {
       // Send updated book
       res.status(200).json(updatedBook);
    } catch (error) {
-      console.error("Error updating product:", error);
+      console.error("Error updating Book:", error);
       res.status(400).json({
-         error: "Failed to update pproduct",
+         error: "Failed to update Book",
          details: error.message,
       });
    }
@@ -103,9 +103,9 @@ async function deleteBook(req, res) {
       // Confirm deletion
       res.status(200).json({ message: "Book deleted successfully" });
    } catch (error) {
-      console.error("Error deleting product:", error);
+      console.error("Error deleting Book:", error);
       res.status(400).json({
-         error: "Failed to delete pproduct",
+         error: "Failed to delete Book",
          details: error.message,
       });
    }
